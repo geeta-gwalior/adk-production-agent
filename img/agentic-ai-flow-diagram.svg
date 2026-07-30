@@ -1,0 +1,67 @@
+<svg viewBox="0 0 1000 480" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <rect width="1000" height="480" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="500" y="38" font-size="22" font-weight="bold" text-anchor="middle" fill="#202124">How an Agentic AI System Works</text>
+  <text x="500" y="62" font-size="14" text-anchor="middle" fill="#5f6368">The Perceive → Reason → Act loop</text>
+
+  <!-- User -->
+  <g>
+    <rect x="40" y="190" width="140" height="80" rx="12" fill="#e8f0fe" stroke="#4285F4" stroke-width="2"/>
+    <text x="110" y="225" font-size="16" font-weight="bold" text-anchor="middle" fill="#1a73e8">User</text>
+    <text x="110" y="247" font-size="12" text-anchor="middle" fill="#3c4043">Asks a question</text>
+  </g>
+
+  <!-- Arrow User -> Agent -->
+  <line x1="180" y1="230" x2="255" y2="230" stroke="#5f6368" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Agent Core -->
+  <g>
+    <rect x="260" y="160" width="200" height="140" rx="14" fill="#fef7e0" stroke="#FBBC04" stroke-width="2"/>
+    <text x="360" y="195" font-size="17" font-weight="bold" text-anchor="middle" fill="#7c5b00">Agent (LLM)</text>
+    <text x="360" y="220" font-size="12" text-anchor="middle" fill="#3c4043">Reads the goal</text>
+    <text x="360" y="240" font-size="12" text-anchor="middle" fill="#3c4043">Decides what to do next</text>
+    <text x="360" y="260" font-size="12" text-anchor="middle" fill="#3c4043">Picks a tool, or</text>
+    <text x="360" y="278" font-size="12" text-anchor="middle" fill="#3c4043">gives the final answer</text>
+  </g>
+
+  <!-- Arrow Agent -> Tool -->
+  <line x1="460" y1="215" x2="545" y2="215" stroke="#5f6368" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="500" y="205" font-size="11" text-anchor="middle" fill="#5f6368">picks tool</text>
+
+  <!-- Tool Execution -->
+  <g>
+    <rect x="550" y="160" width="190" height="110" rx="14" fill="#e6f4ea" stroke="#34A853" stroke-width="2"/>
+    <text x="645" y="195" font-size="17" font-weight="bold" text-anchor="middle" fill="#137333">Tool</text>
+    <text x="645" y="218" font-size="12" text-anchor="middle" fill="#3c4043">e.g. web search,</text>
+    <text x="645" y="236" font-size="12" text-anchor="middle" fill="#3c4043">database lookup,</text>
+    <text x="645" y="254" font-size="12" text-anchor="middle" fill="#3c4043">calculator, another agent</text>
+  </g>
+
+  <!-- Arrow Tool -> Observation back to Agent (loop) -->
+  <path d="M645 270 C 645 340, 360 340, 360 300" fill="none" stroke="#5f6368" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="500" y="358" font-size="12" text-anchor="middle" fill="#5f6368">result comes back — agent re-checks progress</text>
+
+  <!-- Final response arrow: Agent -> User (below) -->
+  <path d="M330 300 C 250 360, 150 340, 115 272" fill="none" stroke="#5f6368" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+  <text x="200" y="400" font-size="12" text-anchor="middle" fill="#5f6368">final answer, once goal is met</text>
+
+  <!-- External data source -->
+  <g>
+    <rect x="790" y="170" width="160" height="90" rx="12" fill="#fce8e6" stroke="#EA4335" stroke-width="2"/>
+    <text x="870" y="205" font-size="14" font-weight="bold" text-anchor="middle" fill="#a50e0e">Real World</text>
+    <text x="870" y="225" font-size="11" text-anchor="middle" fill="#3c4043">Live data, APIs,</text>
+    <text x="870" y="242" font-size="11" text-anchor="middle" fill="#3c4043">files, other systems</text>
+  </g>
+  <line x1="740" y1="215" x2="785" y2="215" stroke="#5f6368" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="785" y1="240" x2="740" y2="240" stroke="#5f6368" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Bottom caption -->
+  <text x="500" y="450" font-size="12" text-anchor="middle" fill="#5f6368">This loop repeats — sometimes many times — until the agent has enough information to answer confidently.</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#5f6368"/>
+    </marker>
+  </defs>
+</svg>

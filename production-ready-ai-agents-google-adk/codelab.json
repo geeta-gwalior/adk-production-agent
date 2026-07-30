@@ -1,0 +1,26 @@
+{
+  "environment": "web",
+  "format": "html",
+  "prefix": "https://storage.googleapis.com",
+  "mainga": "UA-49880327-14",
+  "updated": "2026-07-30T13:24:13+05:30",
+  "id": "production-ready-ai-agents-google-adk",
+  "duration": 15,
+  "title": "Building Production-Ready AI Agents with Google ADK",
+  "authors": "Geeta Kakrani",
+  "summary": "Build production-ready AI agents with Google ADK — architecture patterns, tools, evaluation, and monitoring, explained in simple language",
+  "source": "Agents.md",
+  "theme": "",
+  "status": [
+    "published"
+  ],
+  "category": [
+    "ai",
+    "agents"
+  ],
+  "tags": [
+    "web"
+  ],
+  "feedback": "https://www.linkedin.com/in/geetakakrani/",
+  "url": "production-ready-ai-agents-google-adk"
+}

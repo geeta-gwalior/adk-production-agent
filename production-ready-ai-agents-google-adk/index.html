@@ -1,0 +1,369 @@
+
+<!doctype html>
+
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#4F7DC9">
+  <meta charset="UTF-8">
+  <title>Building Production-Ready AI Agents with Google ADK</title>
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Code+Pro:400|Roboto:400,300,400italic,500,700|Roboto+Mono">
+  <link rel="stylesheet" href="//fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://storage.googleapis.com/claat-public/codelab-elements.css">
+  <style>
+    .success {
+      color: #1e8e3e;
+    }
+    .error {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+  <google-codelab-analytics gaid="UA-49880327-14" ga4id=""></google-codelab-analytics>
+  <google-codelab codelab-gaid=""
+                  codelab-ga4id=""
+                  id="production-ready-ai-agents-google-adk"
+                  title="Building Production-Ready AI Agents with Google ADK"
+                  environment="web"
+                  feedback-link="https://www.linkedin.com/in/geetakakrani/">
+    
+      <google-codelab-step label="Introduction: What is Agentic AI?" duration="1">
+        <p><strong>Presented by Geeta Kakrani — Google Developer Expert (GDE), AI/ML</strong></p>
+<p>Before we build anything, let&#39;s define the term properly.</p>
+<p><strong>Agentic AI</strong> is an AI system that doesn&#39;t just answer a question in one shot — it can <strong>decide what to do next on its own</strong>, take actions using tools (like searching the web, calling an API, or running code), look at the result, and decide again — repeating this cycle until it has actually achieved the goal it was given.</p>
+<p>The key difference from a regular chatbot:</p>
+<table>
+<tr><td colspan="1" rowspan="1"><p>A regular chatbot</p>
+</td><td colspan="1" rowspan="1"><p>An agentic AI system</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Answers from what it already knows</p>
+</td><td colspan="1" rowspan="1"><p>Can look things up, take actions, and check its own results</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>One question → one answer</p>
+</td><td colspan="1" rowspan="1"><p>Can take several steps on its own to reach a goal</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Can&#39;t use outside tools</p>
+</td><td colspan="1" rowspan="1"><p>Can call tools, APIs, and even other agents</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Doesn&#39;t know if it got something wrong</p>
+</td><td colspan="1" rowspan="1"><p>Can observe the outcome and try again</p>
+</td></tr>
+</table>
+<p>This &#34;notice → decide → act → check&#34; cycle is often called the <strong>perceive–reason–act loop</strong>, and it&#39;s the foundation of every agent you&#39;ll build in this codelab.</p>
+<p class="image-container"><img alt="Diagram showing the Agentic AI perceive, reason, act loop: User asks the Agent, the Agent reasons and picks a Tool, the Tool talks to the real world, the result loops back to the Agent, and the Agent gives a final answer to the User." src="img/66746d662f7dc36a.svg"></p>
+<p>By the end of this codelab, you&#39;ll have built exactly this loop yourself — first with one agent, then with two agents working as a team.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="What You&#39;ll Build" duration="1">
+        <p>A small team of AI agents that work together: one agent researches a topic, another writes a summary. Along the way you&#39;ll learn:</p>
+<ul>
+<li>How an AI agent is structured (in simple terms)</li>
+<li>How to give an agent &#34;hands&#34; (tools) to actually do things</li>
+<li>How to make <strong>two agents work together</strong>, and whether that needs a new folder or not</li>
+<li>How to test an agent before trusting it</li>
+<li>How to keep an eye on it once it&#39;s live — explained with everyday examples</li>
+<li>The common mistakes that make agents fail once real users touch them</li>
+</ul>
+<p><strong>Time required:</strong> 45–60 minutes <strong>Level:</strong> Comfortable with basic Python (loops, functions). No AI/ML background needed.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="What You&#39;ll Need" duration="1">
+        <table>
+<tr><td colspan="1" rowspan="1"><p>Requirement</p>
+</td><td colspan="1" rowspan="1"><p>Notes</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Python 3.10+</p>
+</td><td colspan="1" rowspan="1"><p>Check with <code>python --version</code></p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>A free Gemini API key</p>
+</td><td colspan="1" rowspan="1"><p>Get one from <a href="https://aistudio.google.com/apikey" target="_blank">Google AI Studio</a> — free, no credit card</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>Any code editor</p>
+</td><td colspan="1" rowspan="1"><p>VS Code is fine</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p>30 quiet minutes</p>
+</td><td colspan="1" rowspan="1"><p>Read each step once before running it</p>
+</td></tr>
+</table>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Step 1: What &#34;Production-Ready&#34; Actually Means" duration="1">
+        <p>Think of an AI agent like a <strong>new employee</strong>.</p>
+<ul>
+<li>A demo agent is like someone who did well in one interview.</li>
+<li>A production-ready agent is like someone who has actually worked the job for 3 months — they know what to do when a customer is angry, when the system is down, when they don&#39;t know the answer, and they don&#39;t disappear without telling anyone.</li>
+</ul>
+<p>That&#39;s the whole idea of this session. We&#39;ll build a simple agent, then walk through everything that turns it from &#34;worked once&#34; into &#34;works every day, reliably.&#34;</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Step 2: Set Up Your Computer" duration="1">
+        <p>Open your terminal and run:</p>
+<pre><code language="language-bash" class="language-bash">mkdir adk-production-agent
+cd adk-production-agent
+python -m venv venv
+
+# Turn on the virtual environment
+source venv/bin/activate      # Mac/Linux
+venv\Scripts\activate         # Windows
+
+pip install google-adk
+</code></pre>
+<p>Create a file called <code>.env</code> in this folder and paste your API key into it:</p>
+<pre><code language="language-bash" class="language-bash">GOOGLE_API_KEY=your_gemini_api_key_here
+GOOGLE_GENAI_USE_VERTEXAI=FALSE
+</code></pre>
+<aside class="special"><p><strong>Simple analogy:</strong> the <code>.env</code> file is like keeping your house key in a locked drawer instead of taping it to your front door. Never type your API key directly into your code — always keep it in this separate file. </p>
+</aside>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Step 3: Build Your First Agent" duration="1">
+        <p>ADK expects a specific folder shape. Create it like this:</p>
+<pre><code>adk-production-agent/
+└── research_agent/
+    ├── __init__.py
+    ├── agent.py
+    └── .env
+</code></pre>
+<p><code>__init__.py</code> — just one line, this tells ADK &#34;look inside this folder&#34;:</p>
+<pre><code language="language-python" class="language-python">from . import agent
+</code></pre>
+<p><code>agent.py</code> — your actual agent:</p>
+<pre><code language="language-python" class="language-python">from google.adk.agents.llm_agent import Agent
+
+def get_word_count(text: str) -&gt; dict:
+    &#34;&#34;&#34;Counts how many words are in a piece of text.&#34;&#34;&#34;
+    return {&#34;status&#34;: &#34;success&#34;, &#34;word_count&#34;: len(text.split())}
+
+root_agent = Agent(
+    model=&#34;gemini-flash-latest&#34;,
+    name=&#34;research_agent&#34;,
+    description=&#34;Helps users research topics and summarize findings.&#34;,
+    instruction=(
+        &#34;You are a research assistant. Whenever you summarize something, &#34;
+        &#34;always tell the user the word count of your summary, using the &#34;
+        &#34;&#39;get_word_count&#39; tool, before finishing your answer.&#34;
+    ),
+    tools=[get_word_count],
+)
+</code></pre>
+<p>Now run it and chat with it in your browser:</p>
+<pre><code language="language-bash" class="language-bash">adk web
+</code></pre>
+<aside class="special"><p><strong>Simple analogy:</strong> think of <code>Agent(...)</code> like writing a job description. <code>model</code> is who you&#39;re hiring (which brain). <code>instruction</code> is the job description you hand them on day one. <code>tools</code> are the equipment you give them — like giving a plumber a wrench, not just telling them to &#34;fix the pipe.&#34; </p>
+</aside>
+<aside class="special"><p><strong>✅ Checkpoint:</strong> Ask it <em>&#34;Summarize what an AI agent is in two sentences.&#34;</em> It should use the word-count tool before replying. </p>
+</aside>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Step 4: Give Your Agent a Way to Check Real Information" duration="1">
+        <p>Right now, your agent can only guess from what it already knows — which means it can confidently say wrong things. This is called <strong>hallucination</strong>.</p>
+<aside class="warning"><p><strong>⚠️ Warning:</strong> an agent with no way to check real information will still sound confident even when it&#39;s wrong. Confidence is not the same as accuracy — never skip this step for anything client-facing. </p>
+</aside>
+<pre><code language="language-python" class="language-python">from google.adk.agents.llm_agent import Agent
+from google.adk.tools import google_search
+
+root_agent = Agent(
+    model=&#34;gemini-flash-latest&#34;,
+    name=&#34;research_agent&#34;,
+    description=&#34;Researches topics using live web search and summarizes findings.&#34;,
+    instruction=(
+        &#34;Use the &#39;google_search&#39; tool to find current, accurate information &#34;
+        &#34;before answering. Never state something as fact unless you searched for it.&#34;
+    ),
+    tools=[google_search],
+)
+</code></pre>
+<aside class="special"><p><strong>Simple analogy:</strong> this is the difference between an employee who answers a customer question from memory (risky) versus one who quickly checks the company database first (reliable). Giving your agent a search tool is like giving that employee access to the database. </p>
+</aside>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Step 5: Multiple Agents Working Together — Do You Need a New Folder?" duration="1">
+        <aside class="special"><p><strong>Direct answer: No new folder needed.</strong> You can write both agents in the <em>same </em><code>agent.py</code> file. A separate folder is only needed for the <strong>one agent</strong> that ADK runs when you type <code>adk web</code> or <code>adk run</code> — that&#39;s your <code>root_agent</code>. Any other agents it works with (called &#34;sub-agents&#34;) are just written as normal Python objects in the same file, and handed to the root agent as a list. </p>
+</aside>
+<p>Update your <code>agent.py</code> like this:</p>
+<pre><code language="language-python" class="language-python">from google.adk.agents.llm_agent import Agent
+from google.adk.tools import google_search
+
+# Agent 1 — finds information
+researcher = Agent(
+    model=&#34;gemini-flash-latest&#34;,
+    name=&#34;researcher&#34;,
+    description=&#34;Finds and verifies facts using web search.&#34;,
+    instruction=&#34;Research the user&#39;s topic using google_search. Return raw findings with sources.&#34;,
+    tools=[google_search],
+)
+
+# Agent 2 — turns findings into a clean summary
+writer = Agent(
+    model=&#34;gemini-flash-latest&#34;,
+    name=&#34;writer&#34;,
+    description=&#34;Turns research findings into a clear, short summary.&#34;,
+    instruction=&#34;Take research findings and write a crisp 3-sentence summary for a general audience.&#34;,
+)
+
+# The main agent — the one ADK actually runs
+root_agent = Agent(
+    model=&#34;gemini-flash-latest&#34;,
+    name=&#34;coordinator&#34;,
+    description=&#34;Coordinates research and writing to answer user questions.&#34;,
+    instruction=(
+        &#34;For any question, first send it to &#39;researcher&#39; to gather facts, &#34;
+        &#34;then send those facts to &#39;writer&#39; to produce the final summary.&#34;
+    ),
+    sub_agents=[researcher, writer],
+)
+</code></pre>
+<aside class="special"><p><strong>Simple analogy:</strong> think of <code>root_agent</code> as a <strong>manager</strong>. The manager doesn&#39;t do the research or the writing personally — they just know who on the team to hand each task to. <code>researcher</code> and <code>writer</code> are two employees sitting at desks in the same office (same file). You&#39;d only give an employee their <em>own separate office</em> (a separate folder) if you wanted to deploy them independently, as their own standalone service — most teams don&#39;t need that starting out. </p>
+</aside>
+<p>Run <code>adk web</code> again and watch the trace — you&#39;ll literally see the manager hand off work to each employee, one after another.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Step 6: Test Your Agent Before You Trust It" duration="1">
+        <p>This is the step almost everyone skips — and the one that separates a hobby project from something you can hand to a client.</p>
+<p>Create <code>evalset.json</code>:</p>
+<pre><code language="language-json" class="language-json">{
+  &#34;eval_cases&#34;: [
+    {
+      &#34;eval_id&#34;: &#34;basic_research_query&#34;,
+      &#34;conversation&#34;: [
+        {
+          &#34;user_content&#34;: &#34;What is Google ADK used for?&#34;,
+          &#34;final_response_criteria&#34;: {
+            &#34;must_mention&#34;: [&#34;agent&#34;, &#34;framework&#34;],
+            &#34;must_not_hallucinate&#34;: true
+          }
+        }
+      ]
+    }
+  ]
+}
+</code></pre>
+<p>Run the test:</p>
+<pre><code language="language-bash" class="language-bash">adk eval research_agent evalset.json
+</code></pre>
+<aside class="special"><p><strong>Simple analogy:</strong> this is exactly like a driving test before someone gets a license. You don&#39;t just trust that a new driver &#34;seems fine&#34; — you check specific, repeatable things every time. Every time you change your agent&#39;s instructions, run this test again, the same way a driving instructor re-checks the same skills, not just a new one. </p>
+</aside>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Step 7: Keep an Eye on It Once It&#39;s Live" duration="1">
+        <p>Once real users are talking to your agent, you can&#39;t watch every conversation yourself. You need dashboards — the same way a shop owner checks CCTV instead of standing at the door all day.</p>
+<pre><code language="language-bash" class="language-bash">pip install &#34;google-adk[otel-gcp]&#34;
+</code></pre>
+<p>Watch these four things, in plain terms:</p>
+<table>
+<tr><td colspan="1" rowspan="1"><p>What to watch</p>
+</td><td colspan="1" rowspan="1"><p>Real-life version</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><strong>Tool call failures</strong></p>
+</td><td colspan="1" rowspan="1"><p>Like a cashier&#39;s card machine failing silently — customer walks away confused, and you never find out unless you check</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><strong>Response time</strong></p>
+</td><td colspan="1" rowspan="1"><p>Like a waiter taking 20 minutes to bring water — technically &#34;working,&#34; but users leave</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><strong>Cost per conversation</strong></p>
+</td><td colspan="1" rowspan="1"><p>Like leaving the shop&#39;s lights on all night — nothing looks broken, but the bill quietly grows</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><strong>How often it gives up or escalates</strong></p>
+</td><td colspan="1" rowspan="1"><p>Like a support agent saying &#34;let me transfer you&#34; too often — a sign something upstream needs fixing</p>
+</td></tr>
+</table>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Step 8: Put It Online" duration="1">
+        <p>The fastest way to make it a real, working service instead of just something on your laptop:</p>
+<pre><code language="language-bash" class="language-bash">gcloud run deploy research-agent-service \
+  --source . \
+  --region us-central1 \
+  --allow-unauthenticated
+</code></pre>
+<aside class="special"><p> For something that needs to handle many users at once with Google managing the scaling for you, use <strong>Vertex AI Agent Engine</strong> instead — think of Cloud Run as renting a small shop, and Agent Engine as renting space in a mall where the mall handles security, power, and crowd control for you. </p>
+</aside>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Step 9: Common Mistakes That Break Agents in Real Use" duration="1">
+        <p>This is the most valuable part for your audience — save it for last.</p>
+<aside class="warning"><p> Every mistake below has caused a real agent to fail once it left the demo stage. Treat this as a pre-launch checklist, not just a list of warnings. </p>
+</aside>
+<ol type="1">
+<li><strong>No time limit on tool calls</strong> — like a phone call on hold with no time limit; one slow step freezes the whole conversation.</li>
+<li><strong>One agent doing too many jobs</strong> — like asking one employee to be the receptionist, accountant, and technician at once. Split into separate agents, like in Step 5.</li>
+<li><strong>Skipping tests (Step 6)</strong> — like changing a recipe at a restaurant without ever tasting it before serving customers.</li>
+<li><strong>Blaming the AI model for wrong answers</strong> — usually it&#39;s not a smarter brain that&#39;s needed, it&#39;s better tools to check facts with (Step 4).</li>
+<li><strong>No limit on how many times the agent can retry itself</strong> — like a printer stuck in a paper-jam retry loop, quietly wasting paper (or here, money) until someone notices.</li>
+<li><strong>Storing passwords/API keys directly in code</strong> — like writing your house alarm code on a sticky note on the front door.</li>
+<li><strong>No human check for risky actions</strong> — if your agent can send money, delete data, or send an email on someone&#39;s behalf, always add a &#34;please confirm&#34; step, the same way a bank calls to confirm a large transaction instead of just processing it.</li>
+</ol>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Wrap-Up: What to Try Next" duration="1">
+        <ul>
+<li>Give your <code>researcher</code> agent a second tool and see how the <code>coordinator</code> decides which one to use.</li>
+<li>Write two more test cases in <code>evalset.json</code> for a question your agent currently struggles with.</li>
+<li>Try Step 7&#39;s monitoring setup and look at what a full conversation trace looks like.</li>
+</ul>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Resources" duration="1">
+        <ul>
+<li>ADK documentation: https://google.github.io/adk-docs/</li>
+<li>Google AI Studio (get your API key): https://aistudio.google.com/apikey</li>
+<li>Vertex AI Agent Engine: https://docs.cloud.google.com/agent-builder/agent-development-kit/overview</li>
+</ul>
+<p><a href="https://github.com/google/adk-python" target="_blank"><paper-button class="colored" raised><iron-icon icon="file-download"></iron-icon>Download the ADK source on GitHub</paper-button></a></p>
+<aside class="special"><p> Have a question, or want feedback on an agent you&#39;re building? Connect with Geeta on LinkedIn — link in the Feedback section of this codelab. </p>
+</aside>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Connect with Geeta" duration="1">
+        <p class="image-container"><img alt="Geeta Kakrani" style="width: 120.00px" src="img/5e64db68d1600086.png"></p>
+<h2 is-upgraded>Geeta Kakrani</h2>
+<p><strong>Google Developer Expert (GDE), AI/ML</strong> AI Consultant | Founder, Kanishka IT</p>
+<p>Thanks for building this with me today! If you have questions, want feedback on an agent you&#39;re building, or want to talk about AI consulting for your team — let&#39;s connect.</p>
+<p class="image-container"><img alt="QR code linking to Geeta Kakrani&#39;s LinkedIn profile" style="width: 180.00px" src="img/d70e67d1e99309e7.png"></p>
+<p><strong>Scan to connect on LinkedIn</strong>, or visit: https://www.linkedin.com/in/geetakakrani/</p>
+<aside class="special"><p> Found this codelab useful? A follow, a share, or a comment on the LinkedIn post for this session means a lot — it&#39;s how sessions like this reach more people who&#39;d find it useful too. </p>
+</aside>
+<p><em>Geeta Kakrani | Google Developer Expert (GDE), AI/ML</em></p>
+
+
+      </google-codelab-step>
+    
+  </google-codelab>
+
+  <script src="https://storage.googleapis.com/claat-public/native-shim.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/custom-elements.min.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/prettify.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/codelab-elements.js"></script>
+  <script src="//support.google.com/inapp/api.js"></script>
+
+</body>
+</html>

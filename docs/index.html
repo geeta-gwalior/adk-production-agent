@@ -292,10 +292,11 @@ root_agent = Agent(
     
       <google-codelab-step label="Step 8: Put It Online" duration="1">
         <p>The fastest way to make it a real, working service instead of just something on your laptop:</p>
-<pre><code language="language-bash" class="language-bash">gcloud run deploy research-agent-service \
-  --source . \
-  --region us-central1 \
-  --allow-unauthenticated
+<pre><code language="language-bash" class="language-bash"># Note: You need a Google Cloud Project with billing enabled,
+# and the Google Cloud CLI (gcloud) installed and authenticated
+# (run `gcloud auth login` first).
+
+adk deploy cloud_run
 </code></pre>
 <aside class="special"><p> For something that needs to handle many users at once with Google managing the scaling for you, use <strong>Vertex AI Agent Engine</strong> instead — think of Cloud Run as renting a small shop, and Agent Engine as renting space in a mall where the mall handles security, power, and crowd control for you. </p>
 </aside>
@@ -337,24 +338,6 @@ root_agent = Agent(
 <li>Vertex AI Agent Engine: https://docs.cloud.google.com/agent-builder/agent-development-kit/overview</li>
 </ul>
 <p><a href="https://github.com/google/adk-python" target="_blank"><paper-button class="colored" raised><iron-icon icon="file-download"></iron-icon>Download the ADK source on GitHub</paper-button></a></p>
-<aside class="special"><p> Have a question, or want feedback on an agent you&#39;re building? Connect with Geeta on LinkedIn — link in the Feedback section of this codelab. </p>
-</aside>
-
-
-      </google-codelab-step>
-    
-      <google-codelab-step label="Connect with Geeta" duration="1">
-        <p class="image-container"><img alt="Geeta Kakrani" style="width: 120.00px" src="img/5e64db68d1600086.png"></p>
-<h2 is-upgraded>Geeta Kakrani</h2>
-<p><strong>Google Developer Expert (GDE), AI/ML</strong> AI Consultant | Founder, Kanishka IT</p>
-<p>Thanks for building this with me today! If you have questions, want feedback on an agent you&#39;re building, or want to talk about AI consulting for your team — let&#39;s connect.</p>
-<p class="image-container"><img alt="QR code linking to Geeta Kakrani&#39;s LinkedIn profile" style="width: 180.00px" src="img/d70e67d1e99309e7.png"></p>
-<p><strong>Scan to connect on LinkedIn</strong>, or visit: https://www.linkedin.com/in/geetakakrani/</p>
-<aside class="special"><p> Found this codelab useful? A follow, a share, or a comment on the LinkedIn post for this session means a lot — it&#39;s how sessions like this reach more people who&#39;d find it useful too. </p>
-</aside>
-<p><em>Geeta Kakrani | Google Developer Expert (GDE), AI/ML</em></p>
-
-
       </google-codelab-step>
     
   </google-codelab>

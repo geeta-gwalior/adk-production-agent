@@ -323,10 +323,11 @@ Duration: 0:05
 The fastest way to make it a real, working service instead of just something on your laptop:
 
 ```bash
-gcloud run deploy research-agent-service \
-  --source . \
-  --region us-central1 \
-  --allow-unauthenticated
+# Note: You need a Google Cloud Project with billing enabled,
+# and the Google Cloud CLI (gcloud) installed and authenticated
+# (run `gcloud auth login` first).
+
+adk deploy cloud_run
 ```
 
 <aside class="positive">
@@ -374,39 +375,3 @@ Duration: 0:01
 - Vertex AI Agent Engine: https://docs.cloud.google.com/agent-builder/agent-development-kit/overview
 
 <button>[Download the ADK source on GitHub](https://github.com/google/adk-python)</button>
-
-<aside class="positive">
-Have a question, or want feedback on an agent you're building? Connect with Geeta on LinkedIn — link in the Feedback section of this codelab.
-</aside>
-
----
-
-## Connect with Geeta
-
-Duration: 0:01
-
-<div style="display:flex; align-items:center; gap:24px; flex-wrap:wrap;">
-<img src="img/geeta-avatar.png" alt="Geeta Kakrani" width="120" style="border-radius:50%;">
-<div>
-
-### Geeta Kakrani
-**Google Developer Expert (GDE), AI/ML**
-AI Consultant | Founder, Kanishka IT
-
-</div>
-</div>
-
-Thanks for building this with me today! If you have questions, want feedback on an agent you're building, or want to talk about AI consulting for your team — let's connect.
-
-<img src="img/geeta-linkedin-qr.png" alt="QR code linking to Geeta Kakrani's LinkedIn profile" width="180">
-
-**Scan to connect on LinkedIn**, or visit: https://www.linkedin.com/in/geetakakrani/
-
-<aside class="positive">
-Found this codelab useful? A follow, a share, or a comment on the LinkedIn post for this session means a lot — it's how sessions like this reach more people who'd find it useful too.
-</aside>
-
----
-
-
-*Geeta Kakrani | Google Developer Expert (GDE), AI/ML*

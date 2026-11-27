@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, user-scalable=yes">
   <meta name="theme-color" content="#4F7DC9">
   <meta charset="UTF-8">
-  <title>Building Production-Ready AI Agents with Google ADK</title>
+  <title>Building a Production-Ready AI Business Analyst with Google ADK</title>
   <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Code+Pro:400|Roboto:400,300,400italic,500,700|Roboto+Mono">
   <link rel="stylesheet" href="//fonts.googleapis.com/icon?family=Material+Icons">
   <link rel="stylesheet" href="https://storage.googleapis.com/claat-public/codelab-elements.css">
@@ -23,51 +23,53 @@
   <google-codelab-analytics gaid="UA-49880327-14" ga4id=""></google-codelab-analytics>
   <google-codelab codelab-gaid=""
                   codelab-ga4id=""
-                  id="production-ready-ai-agents-google-adk"
-                  title="Building Production-Ready AI Agents with Google ADK"
+                  id="production-ready-ai-business-analyst-google-adk"
+                  title="Building a Production-Ready AI Business Analyst with Google ADK"
                   environment="web"
                   feedback-link="https://www.linkedin.com/in/geetakakrani/">
     
       <google-codelab-step label="Introduction: What is Agentic AI?" duration="1">
         <p><strong>Presented by Geeta Kakrani — Google Developer Expert (GDE), AI/ML</strong></p>
-<p>Before we build anything, let&#39;s define the term properly.</p>
-<p><strong>Agentic AI</strong> is an AI system that doesn&#39;t just answer a question in one shot — it can <strong>decide what to do next on its own</strong>, take actions using tools (like searching the web, calling an API, or running code), look at the result, and decide again — repeating this cycle until it has actually achieved the goal it was given.</p>
+<p>Before we build our AI Business Analyst, let&#39;s define the core idea properly.</p>
+<p><strong>Agentic AI</strong> is an AI system that doesn&#39;t just answer a question in one shot — it can <strong>decide what to do next on its own</strong>, take actions using tools (like reading sales numbers, calculating profit margins, or searching market trends), look at the result, and decide again — repeating this cycle until it has actually achieved the goal it was given.</p>
 <p>The key difference from a regular chatbot:</p>
 <table>
 <tr><td colspan="1" rowspan="1"><p>A regular chatbot</p>
-</td><td colspan="1" rowspan="1"><p>An agentic AI system</p>
+</td><td colspan="1" rowspan="1"><p>An agentic AI Business Analyst</p>
 </td></tr>
 <tr><td colspan="1" rowspan="1"><p>Answers from what it already knows</p>
-</td><td colspan="1" rowspan="1"><p>Can look things up, take actions, and check its own results</p>
+</td><td colspan="1" rowspan="1"><p>Looks up real numbers, runs calculations, and checks market facts</p>
 </td></tr>
 <tr><td colspan="1" rowspan="1"><p>One question → one answer</p>
-</td><td colspan="1" rowspan="1"><p>Can take several steps on its own to reach a goal</p>
+</td><td colspan="1" rowspan="1"><p>Takes several steps on its own to produce a complete analysis</p>
 </td></tr>
 <tr><td colspan="1" rowspan="1"><p>Can&#39;t use outside tools</p>
-</td><td colspan="1" rowspan="1"><p>Can call tools, APIs, and even other agents</p>
+</td><td colspan="1" rowspan="1"><p>Calls custom Python tools, web search, and even other specialist agents</p>
 </td></tr>
-<tr><td colspan="1" rowspan="1"><p>Doesn&#39;t know if it got something wrong</p>
-</td><td colspan="1" rowspan="1"><p>Can observe the outcome and try again</p>
+<tr><td colspan="1" rowspan="1"><p>Doesn&#39;t know if it got a calculation wrong</p>
+</td><td colspan="1" rowspan="1"><p>Uses exact Python functions and verifies results before replying</p>
 </td></tr>
 </table>
-<p>This &#34;notice → decide → act → check&#34; cycle is often called the <strong>perceive–reason–act loop</strong>, and it&#39;s the foundation of every agent you&#39;ll build in this codelab.</p>
+<p>This &#34;notice → decide → act → check&#34; cycle is called the <strong>perceive–reason–act loop</strong>, and it&#39;s the foundation of every agent you&#39;ll build in this workshop.</p>
 <p class="image-container"><img alt="Diagram showing the Agentic AI perceive, reason, act loop: User asks the Agent, the Agent reasons and picks a Tool, the Tool talks to the real world, the result loops back to the Agent, and the Agent gives a final answer to the User." src="img/66746d662f7dc36a.svg"></p>
-<p>By the end of this codelab, you&#39;ll have built exactly this loop yourself — first with one agent, then with two agents working as a team.</p>
+<p>By the end of this codelab, you&#39;ll have built exactly this loop yourself — first with a single AI Business Analyst using your own Python tools, then with a multi-agent Business Analyst team.</p>
 
 
       </google-codelab-step>
     
       <google-codelab-step label="What You&#39;ll Build" duration="1">
-        <p>A small team of AI agents that work together: one agent researches a topic, another writes a summary. Along the way you&#39;ll learn:</p>
+        <p>A small <strong>AI Business Analyst team</strong> powered by <strong>Gemini</strong> and <strong>Google ADK</strong>: one specialist agent crunches internal company sales and profit margins using simple user-defined Python tools, another researches live market trends, and a lead analyst brings it all together into an executive summary.</p>
+<p>Along the way you&#39;ll learn:</p>
 <ul>
-<li>How an AI agent is structured (in simple terms)</li>
-<li>How to give an agent &#34;hands&#34; (tools) to actually do things</li>
-<li>How to make <strong>two agents work together</strong>, and whether that needs a new folder or not</li>
-<li>How to test an agent before trusting it</li>
-<li>How to keep an eye on it once it&#39;s live — explained with everyday examples</li>
-<li>The common mistakes that make agents fail once real users touch them</li>
+<li>How an AI agent is structured in Google ADK (in simple terms)</li>
+<li>How to write <strong>simple user-defined Python tools</strong> (sales lookup &amp; KPI calculators) so your analyst never guesses math</li>
+<li>How to connect live web search so your analyst checks real market trends</li>
+<li>How to make <strong>multiple agents work together</strong> as a team — and whether that needs a new folder or not</li>
+<li>How to test your Business Analyst agent before trusting it</li>
+<li>How to monitor it once it&#39;s live — explained with everyday examples</li>
+<li>The common mistakes that break AI agents in real business use</li>
 </ul>
-<p><strong>Time required:</strong> 45–60 minutes <strong>Level:</strong> Comfortable with basic Python (loops, functions). No AI/ML background needed.</p>
+<p><strong>Time required:</strong> 45–60 minutes <strong>Level:</strong> Comfortable with basic Python (dictionaries, functions). No AI/ML background needed.</p>
 
 
       </google-codelab-step>
@@ -86,7 +88,7 @@
 <tr><td colspan="1" rowspan="1"><p>Any code editor</p>
 </td><td colspan="1" rowspan="1"><p>VS Code is fine</p>
 </td></tr>
-<tr><td colspan="1" rowspan="1"><p>30 quiet minutes</p>
+<tr><td colspan="1" rowspan="1"><p>30–45 focused minutes</p>
 </td><td colspan="1" rowspan="1"><p>Read each step once before running it</p>
 </td></tr>
 </table>
@@ -95,20 +97,20 @@
       </google-codelab-step>
     
       <google-codelab-step label="Step 1: What &#34;Production-Ready&#34; Actually Means" duration="1">
-        <p>Think of an AI agent like a <strong>new employee</strong>.</p>
+        <p>Think of an AI Business Analyst like a <strong>new junior analyst</strong> you just hired.</p>
 <ul>
-<li>A demo agent is like someone who did well in one interview.</li>
-<li>A production-ready agent is like someone who has actually worked the job for 3 months — they know what to do when a customer is angry, when the system is down, when they don&#39;t know the answer, and they don&#39;t disappear without telling anyone.</li>
+<li>A <strong>demo agent</strong> is like someone who gave great answers in a 10-minute interview.</li>
+<li>A <strong>production-ready agent</strong> is like an analyst who has worked on your team for 3 months — they never make up revenue numbers, they double-check their math with a calculator, they tell you when data for a quarter is missing instead of guessing, and they don&#39;t email the CEO without checking first.</li>
 </ul>
-<p>That&#39;s the whole idea of this session. We&#39;ll build a simple agent, then walk through everything that turns it from &#34;worked once&#34; into &#34;works every day, reliably.&#34;</p>
+<p>That&#39;s the whole idea of this workshop. We&#39;ll build a simple AI Business Analyst first, then walk through everything that turns it from &#34;worked once on my laptop&#34; into &#34;works every day, reliably.&#34;</p>
 
 
       </google-codelab-step>
     
       <google-codelab-step label="Step 2: Set Up Your Computer" duration="1">
         <p>Open your terminal and run:</p>
-<pre><code language="language-bash" class="language-bash">mkdir adk-production-agent
-cd adk-production-agent
+<pre><code language="language-bash" class="language-bash">mkdir adk-business-analyst
+cd adk-business-analyst
 python -m venv venv
 
 # Turn on the virtual environment
@@ -117,20 +119,20 @@ venv\Scripts\activate         # Windows
 
 pip install google-adk
 </code></pre>
-<p>Create a file called <code>.env</code> in this folder and paste your API key into it:</p>
+<p>Create a file called <code>.env</code> inside your agent folder (we&#39;ll create the folder in Step 3) and paste your Gemini API key into it:</p>
 <pre><code language="language-bash" class="language-bash">GOOGLE_API_KEY=your_gemini_api_key_here
 GOOGLE_GENAI_USE_VERTEXAI=FALSE
 </code></pre>
-<aside class="special"><p><strong>Simple analogy:</strong> the <code>.env</code> file is like keeping your house key in a locked drawer instead of taping it to your front door. Never type your API key directly into your code — always keep it in this separate file. </p>
+<aside class="special"><p><strong>Simple analogy:</strong> the <code>.env</code> file is like keeping your office key in a locked drawer instead of taping it to the front door. Never type your API key directly into your Python code — always keep it in this separate file. </p>
 </aside>
 
 
       </google-codelab-step>
     
-      <google-codelab-step label="Step 3: Build Your First Agent" duration="1">
-        <p>ADK expects a specific folder shape. Create it like this:</p>
-<pre><code>adk-production-agent/
-└── research_agent/
+      <google-codelab-step label="Step 3: Build Your First AI Business Analyst (with Custom Tools)" duration="1">
+        <p>ADK expects a simple folder shape. Create it like this:</p>
+<pre><code>adk-business-analyst/
+└── business_analyst/
     ├── __init__.py
     ├── agent.py
     └── .env
@@ -138,115 +140,220 @@ GOOGLE_GENAI_USE_VERTEXAI=FALSE
 <p><code>__init__.py</code> — just one line, this tells ADK &#34;look inside this folder&#34;:</p>
 <pre><code language="language-python" class="language-python">from . import agent
 </code></pre>
-<p><code>agent.py</code> — your actual agent:</p>
-<pre><code language="language-python" class="language-python">from google.adk.agents.llm_agent import Agent
+<p>Now open <code>agent.py</code>. We will give our Business Analyst <strong>two simple user-defined Python tools</strong>:</p>
+<ol type="1">
+<li><code>get_quarterly_sales</code> — looks up company revenue and expenses for a given quarter (<code>Q1</code>–<code>Q4</code>).</li>
+<li><code>calculate_profit_margin</code> — calculates exact net profit and profit margin percentage so the AI never guesses math.</li>
+</ol>
+<pre><code language="language-python" class="language-python">from google.adk.agents import Agent
 
-def get_word_count(text: str) -&gt; dict:
-    &#34;&#34;&#34;Counts how many words are in a piece of text.&#34;&#34;&#34;
-    return {&#34;status&#34;: &#34;success&#34;, &#34;word_count&#34;: len(text.split())}
+# Sample company sales data (in USD)
+SALES_DATA = {
+    &#34;Q1&#34;: {&#34;revenue&#34;: 120000, &#34;expenses&#34;: 85000, &#34;top_product&#34;: &#34;Cloud Starter Plan&#34;},
+    &#34;Q2&#34;: {&#34;revenue&#34;: 150000, &#34;expenses&#34;: 95000, &#34;top_product&#34;: &#34;Cloud Starter Plan&#34;},
+    &#34;Q3&#34;: {&#34;revenue&#34;: 185000, &#34;expenses&#34;: 110000, &#34;top_product&#34;: &#34;AI Analytics Add-on&#34;},
+    &#34;Q4&#34;: {&#34;revenue&#34;: 210000, &#34;expenses&#34;: 130000, &#34;top_product&#34;: &#34;AI Analytics Add-on&#34;},
+}
+
+
+# Custom Tool 1: Fetch quarterly business data
+def get_quarterly_sales(quarter: str) -&gt; dict:
+    &#34;&#34;&#34;Returns revenue, expenses, and top product for a given quarter (Q1, Q2, Q3, or Q4).&#34;&#34;&#34;
+    q = quarter.strip().upper()
+    if q not in SALES_DATA:
+        return {
+            &#34;status&#34;: &#34;error&#34;,
+            &#34;message&#34;: f&#34;No data found for &#39;{quarter}&#39;. Available quarters: Q1, Q2, Q3, Q4.&#34;,
+        }
+    return {&#34;status&#34;: &#34;success&#34;, &#34;quarter&#34;: q, **SALES_DATA[q]}
+
+
+# Custom Tool 2: Calculate exact profit and profit margin
+def calculate_profit_margin(revenue: float, expenses: float) -&gt; dict:
+    &#34;&#34;&#34;Calculates net profit and profit margin percentage from revenue and expenses.&#34;&#34;&#34;
+    if revenue &lt;= 0:
+        return {&#34;status&#34;: &#34;error&#34;, &#34;message&#34;: &#34;Revenue must be greater than 0.&#34;}
+    profit = revenue - expenses
+    margin_percent = round((profit / revenue) * 100, 2)
+    return {
+        &#34;status&#34;: &#34;success&#34;,
+        &#34;net_profit&#34;: profit,
+        &#34;profit_margin_percent&#34;: margin_percent,
+    }
+
 
 root_agent = Agent(
-    model=&#34;gemini-flash-latest&#34;,
-    name=&#34;research_agent&#34;,
-    description=&#34;Helps users research topics and summarize findings.&#34;,
+    model=&#34;gemini-2.5-flash&#34;,
+    name=&#34;business_analyst&#34;,
+    description=&#34;Analyzes company quarterly sales and calculates profit margins.&#34;,
     instruction=(
-        &#34;You are a research assistant. Whenever you summarize something, &#34;
-        &#34;always tell the user the word count of your summary, using the &#34;
-        &#34;&#39;get_word_count&#39; tool, before finishing your answer.&#34;
+        &#34;You are a helpful AI Business Analyst. &#34;
+        &#34;Always use &#39;get_quarterly_sales&#39; to fetch company numbers and &#34;
+        &#34;&#39;calculate_profit_margin&#39; to compute profit and margin percentage. &#34;
+        &#34;Never guess or invent numbers. If a quarter is missing, explain clearly.&#34;
     ),
-    tools=[get_word_count],
+    tools=[get_quarterly_sales, calculate_profit_margin],
 )
 </code></pre>
-<p>Now run it and chat with it in your browser:</p>
+<p>Now run it from the <code>adk-business-analyst/</code> folder and chat with it in your browser:</p>
 <pre><code language="language-bash" class="language-bash">adk web
 </code></pre>
-<aside class="special"><p><strong>Simple analogy:</strong> think of <code>Agent(...)</code> like writing a job description. <code>model</code> is who you&#39;re hiring (which brain). <code>instruction</code> is the job description you hand them on day one. <code>tools</code> are the equipment you give them — like giving a plumber a wrench, not just telling them to &#34;fix the pipe.&#34; </p>
+<aside class="special"><p><strong>Simple analogy:</strong> think of <code>Agent(...)</code> like writing a job description. <code>model</code> (Gemini) is the analyst&#39;s brain. <code>instruction</code> is the handbook you give them on day one. <code>tools</code> are their spreadsheet and calculator — instead of doing mental math, they use exact tools! </p>
 </aside>
-<aside class="special"><p><strong>✅ Checkpoint:</strong> Ask it <em>&#34;Summarize what an AI agent is in two sentences.&#34;</em> It should use the word-count tool before replying. </p>
+<aside class="special"><p><strong>✅ Checkpoint:</strong> Ask your agent: <em>&#34;How did we perform in Q3? What was our profit margin?&#34;<br></em> In the ADK web UI, click on the event trace — you should see it call <code>get_quarterly_sales("Q3")</code> first, and then <code>calculate_profit_margin(185000, 110000)</code> before answering! Also try asking about <em>&#34;Q5&#34;</em> to see how cleanly it handles missing data. </p>
 </aside>
 
 
       </google-codelab-step>
     
-      <google-codelab-step label="Step 4: Give Your Agent a Way to Check Real Information" duration="1">
-        <p>Right now, your agent can only guess from what it already knows — which means it can confidently say wrong things. This is called <strong>hallucination</strong>.</p>
-<aside class="warning"><p><strong>⚠️ Warning:</strong> an agent with no way to check real information will still sound confident even when it&#39;s wrong. Confidence is not the same as accuracy — never skip this step for anything client-facing. </p>
+      <google-codelab-step label="Step 4: Give Your Analyst a Way to Check Real Market Information" duration="1">
+        <p>Your custom tools handle <strong>internal company data</strong>, but what if a manager asks: <em>&#34;How does our 40% profit margin compare to current SaaS industry trends?&#34;</em></p>
+<p>Without live search, an AI model can only guess from older training data — which leads to <strong>hallucination</strong> (confidently stating outdated or wrong facts).</p>
+<aside class="warning"><p><strong>⚠️ Warning:</strong> an AI Business Analyst with no way to check real market information will still sound confident even when its numbers are outdated or wrong. Confidence is not accuracy — never skip grounding for business decisions. </p>
 </aside>
-<pre><code language="language-python" class="language-python">from google.adk.agents.llm_agent import Agent
+<p>Google ADK comes with a built-in <code>google_search</code> tool. Let&#39;s see how a market-research agent uses it:</p>
+<pre><code language="language-python" class="language-python">from google.adk.agents import Agent
 from google.adk.tools import google_search
 
 root_agent = Agent(
-    model=&#34;gemini-flash-latest&#34;,
-    name=&#34;research_agent&#34;,
-    description=&#34;Researches topics using live web search and summarizes findings.&#34;,
+    model=&#34;gemini-2.5-flash&#34;,
+    name=&#34;market_researcher&#34;,
+    description=&#34;Researches live industry trends and market benchmarks using Google Search.&#34;,
     instruction=(
-        &#34;Use the &#39;google_search&#39; tool to find current, accurate information &#34;
-        &#34;before answering. Never state something as fact unless you searched for it.&#34;
+        &#34;You are a Market Research Analyst. Use &#39;google_search&#39; to find current, &#34;
+        &#34;accurate industry benchmarks and trends before answering. &#34;
+        &#34;Never state a market statistic unless you searched for it.&#34;
     ),
     tools=[google_search],
 )
 </code></pre>
-<aside class="special"><p><strong>Simple analogy:</strong> this is the difference between an employee who answers a customer question from memory (risky) versus one who quickly checks the company database first (reliable). Giving your agent a search tool is like giving that employee access to the database. </p>
+<aside class="special"><p><strong>Simple analogy:</strong> this is the difference between a business analyst who quotes market stats from memory (risky) versus one who quickly checks current industry reports first (reliable). Giving your agent <code>google_search</code> is like giving them live internet research access. </p>
 </aside>
 
 
       </google-codelab-step>
     
       <google-codelab-step label="Step 5: Multiple Agents Working Together — Do You Need a New Folder?" duration="1">
-        <aside class="special"><p><strong>Direct answer: No new folder needed.</strong> You can write both agents in the <em>same </em><code>agent.py</code> file. A separate folder is only needed for the <strong>one agent</strong> that ADK runs when you type <code>adk web</code> or <code>adk run</code> — that&#39;s your <code>root_agent</code>. Any other agents it works with (called &#34;sub-agents&#34;) are just written as normal Python objects in the same file, and handed to the root agent as a list. </p>
+        <p>Now we want the best of both worlds: <strong>internal company numbers</strong> (custom Python tools) AND <strong>live market research</strong> (<code>google_search</code>), combined into a clear <strong>Executive Summary</strong>.</p>
+<aside class="special"><p><strong>Direct answer: No new folder needed.</strong> You can write all your agents in the <em>same </em><code>agent.py</code> file. A separate folder is only needed for the <strong>one agent</strong> that ADK runs when you type <code>adk web</code> or <code>adk run</code> — that&#39;s your <code>root_agent</code>. Any specialist agents it works with (called &#34;sub-agents&#34;) are just normal Python objects in the same file, handed to the root agent as a list. </p>
 </aside>
-<p>Update your <code>agent.py</code> like this:</p>
-<pre><code language="language-python" class="language-python">from google.adk.agents.llm_agent import Agent
+<p>Update your <code>business_analyst/agent.py</code> like this:</p>
+<pre><code language="language-python" class="language-python">from google.adk.agents import Agent
 from google.adk.tools import google_search
 
-# Agent 1 — finds information
-researcher = Agent(
-    model=&#34;gemini-flash-latest&#34;,
-    name=&#34;researcher&#34;,
-    description=&#34;Finds and verifies facts using web search.&#34;,
-    instruction=&#34;Research the user&#39;s topic using google_search. Return raw findings with sources.&#34;,
+# Sample company sales data (in USD)
+SALES_DATA = {
+    &#34;Q1&#34;: {&#34;revenue&#34;: 120000, &#34;expenses&#34;: 85000, &#34;top_product&#34;: &#34;Cloud Starter Plan&#34;},
+    &#34;Q2&#34;: {&#34;revenue&#34;: 150000, &#34;expenses&#34;: 95000, &#34;top_product&#34;: &#34;Cloud Starter Plan&#34;},
+    &#34;Q3&#34;: {&#34;revenue&#34;: 185000, &#34;expenses&#34;: 110000, &#34;top_product&#34;: &#34;AI Analytics Add-on&#34;},
+    &#34;Q4&#34;: {&#34;revenue&#34;: 210000, &#34;expenses&#34;: 130000, &#34;top_product&#34;: &#34;AI Analytics Add-on&#34;},
+}
+
+
+# Custom Tool 1: Fetch quarterly business data
+def get_quarterly_sales(quarter: str) -&gt; dict:
+    &#34;&#34;&#34;Returns revenue, expenses, and top product for a given quarter (Q1, Q2, Q3, or Q4).&#34;&#34;&#34;
+    q = quarter.strip().upper()
+    if q not in SALES_DATA:
+        return {
+            &#34;status&#34;: &#34;error&#34;,
+            &#34;message&#34;: f&#34;No data found for &#39;{quarter}&#39;. Available quarters: Q1, Q2, Q3, Q4.&#34;,
+        }
+    return {&#34;status&#34;: &#34;success&#34;, &#34;quarter&#34;: q, **SALES_DATA[q]}
+
+
+# Custom Tool 2: Calculate exact profit and profit margin
+def calculate_profit_margin(revenue: float, expenses: float) -&gt; dict:
+    &#34;&#34;&#34;Calculates net profit and profit margin percentage from revenue and expenses.&#34;&#34;&#34;
+    if revenue &lt;= 0:
+        return {&#34;status&#34;: &#34;error&#34;, &#34;message&#34;: &#34;Revenue must be greater than 0.&#34;}
+    profit = revenue - expenses
+    margin_percent = round((profit / revenue) * 100, 2)
+    return {
+        &#34;status&#34;: &#34;success&#34;,
+        &#34;net_profit&#34;: profit,
+        &#34;profit_margin_percent&#34;: margin_percent,
+    }
+
+
+# Custom Tool 3: Compare revenue growth between two quarters
+def compare_quarters(quarter_1: str, quarter_2: str) -&gt; dict:
+    &#34;&#34;&#34;Compares revenue growth percentage between two quarters (e.g., Q2 and Q3).&#34;&#34;&#34;
+    q1, q2 = quarter_1.strip().upper(), quarter_2.strip().upper()
+    if q1 not in SALES_DATA or q2 not in SALES_DATA:
+        return {&#34;status&#34;: &#34;error&#34;, &#34;message&#34;: &#34;Please use valid quarters: Q1, Q2, Q3, or Q4.&#34;}
+    rev1 = SALES_DATA[q1][&#34;revenue&#34;]
+    rev2 = SALES_DATA[q2][&#34;revenue&#34;]
+    growth_percent = round(((rev2 - rev1) / rev1) * 100, 2)
+    return {
+        &#34;status&#34;: &#34;success&#34;,
+        &#34;from_quarter&#34;: q1,
+        &#34;to_quarter&#34;: q2,
+        &#34;revenue_change&#34;: rev2 - rev1,
+        &#34;growth_percent&#34;: growth_percent,
+    }
+
+
+# Sub-Agent 1 — Internal Data Analyst (uses custom Python tools)
+data_analyst = Agent(
+    model=&#34;gemini-2.5-flash&#34;,
+    name=&#34;data_analyst&#34;,
+    description=&#34;Fetches internal company sales data, calculates profit margins, and compares quarters.&#34;,
+    instruction=(
+        &#34;You are an internal Data Analyst. Use your tools to look up quarterly sales, &#34;
+        &#34;calculate profit margins, and compare growth between quarters. Return exact numbers only.&#34;
+    ),
+    tools=[get_quarterly_sales, calculate_profit_margin, compare_quarters],
+)
+
+# Sub-Agent 2 — Market Researcher (uses live Google Search)
+market_researcher = Agent(
+    model=&#34;gemini-2.5-flash&#34;,
+    name=&#34;market_researcher&#34;,
+    description=&#34;Searches the web for live industry benchmarks and market trends.&#34;,
+    instruction=(
+        &#34;You are a Market Researcher. Use &#39;google_search&#39; to find current industry &#34;
+        &#34;trends and benchmarks relevant to the user&#39;s business question.&#34;
+    ),
     tools=[google_search],
 )
 
-# Agent 2 — turns findings into a clean summary
-writer = Agent(
-    model=&#34;gemini-flash-latest&#34;,
-    name=&#34;writer&#34;,
-    description=&#34;Turns research findings into a clear, short summary.&#34;,
-    instruction=&#34;Take research findings and write a crisp 3-sentence summary for a general audience.&#34;,
-)
-
-# The main agent — the one ADK actually runs
+# Root Agent — Lead Business Analyst (the manager ADK runs)
 root_agent = Agent(
-    model=&#34;gemini-flash-latest&#34;,
-    name=&#34;coordinator&#34;,
-    description=&#34;Coordinates research and writing to answer user questions.&#34;,
+    model=&#34;gemini-2.5-flash&#34;,
+    name=&#34;business_analyst_lead&#34;,
+    description=&#34;Leads the AI Business Analyst team and produces executive summaries.&#34;,
     instruction=(
-        &#34;For any question, first send it to &#39;researcher&#39; to gather facts, &#34;
-        &#34;then send those facts to &#39;writer&#39; to produce the final summary.&#34;
+        &#34;You are a Lead Business Analyst coordinating two specialists: &#34;
+        &#34;&#39;data_analyst&#39; (for internal company sales, margins, and quarter comparisons) and &#34;
+        &#34;&#39;market_researcher&#39; (for external industry trends and benchmarks). &#34;
+        &#34;Delegate internal number questions to &#39;data_analyst&#39; and market questions to &#34;
+        &#34;&#39;market_researcher&#39;. Combine their findings into a crisp Executive Summary &#34;
+        &#34;with key metrics and 1–2 actionable recommendations.&#34;
     ),
-    sub_agents=[researcher, writer],
+    sub_agents=[data_analyst, market_researcher],
 )
 </code></pre>
-<aside class="special"><p><strong>Simple analogy:</strong> think of <code>root_agent</code> as a <strong>manager</strong>. The manager doesn&#39;t do the research or the writing personally — they just know who on the team to hand each task to. <code>researcher</code> and <code>writer</code> are two employees sitting at desks in the same office (same file). You&#39;d only give an employee their <em>own separate office</em> (a separate folder) if you wanted to deploy them independently, as their own standalone service — most teams don&#39;t need that starting out. </p>
+<aside class="special"><p><strong>Simple analogy:</strong> think of <code>root_agent</code> as a <strong>Lead Business Analyst (manager)</strong>. The manager doesn&#39;t pull spreadsheets or browse industry reports personally — they delegate internal numbers to <code>data_analyst</code> and external trends to <code>market_researcher</code>. Both specialists sit in the same office (same file). Splitting them also keeps custom Python tools and <code>google_search</code> cleanly separated! </p>
 </aside>
-<p>Run <code>adk web</code> again and watch the trace — you&#39;ll literally see the manager hand off work to each employee, one after another.</p>
+<aside class="special"><p><strong>✅ Checkpoint:</strong> Run <code>adk web</code> again and ask:<br><em>&#34;Compare our Q3 and Q4 revenue growth, calculate Q4 profit margin, and check current SaaS profit margin benchmarks. Give me a short executive summary.&#34;<br></em> Watch the trace in the UI — you&#39;ll literally see the Lead Analyst hand off work to each specialist! </p>
+</aside>
 
 
       </google-codelab-step>
     
       <google-codelab-step label="Step 6: Test Your Agent Before You Trust It" duration="1">
-        <p>This is the step almost everyone skips — and the one that separates a hobby project from something you can hand to a client.</p>
-<p>Create <code>evalset.json</code>:</p>
+        <p>This is the step almost everyone skips — and the one that separates a classroom demo from a business analyst a company can actually trust.</p>
+<p>Create <code>evalset.json</code> in your project root:</p>
 <pre><code language="language-json" class="language-json">{
   &#34;eval_cases&#34;: [
     {
-      &#34;eval_id&#34;: &#34;basic_research_query&#34;,
+      &#34;eval_id&#34;: &#34;q3_profit_margin_check&#34;,
       &#34;conversation&#34;: [
         {
-          &#34;user_content&#34;: &#34;What is Google ADK used for?&#34;,
+          &#34;user_content&#34;: &#34;What was our revenue and profit margin in Q3?&#34;,
           &#34;final_response_criteria&#34;: {
-            &#34;must_mention&#34;: [&#34;agent&#34;, &#34;framework&#34;],
+            &#34;must_mention&#34;: [&#34;185000&#34;, &#34;40.54&#34;],
             &#34;must_not_hallucinate&#34;: true
           }
         }
@@ -255,17 +362,17 @@ root_agent = Agent(
   ]
 }
 </code></pre>
-<p>Run the test:</p>
-<pre><code language="language-bash" class="language-bash">adk eval research_agent evalset.json
+<p>Run the evaluation:</p>
+<pre><code language="language-bash" class="language-bash">adk eval business_analyst evalset.json
 </code></pre>
-<aside class="special"><p><strong>Simple analogy:</strong> this is exactly like a driving test before someone gets a license. You don&#39;t just trust that a new driver &#34;seems fine&#34; — you check specific, repeatable things every time. Every time you change your agent&#39;s instructions, run this test again, the same way a driving instructor re-checks the same skills, not just a new one. </p>
+<aside class="special"><p><strong>Simple analogy:</strong> this is just like an audit before publishing a quarterly report. You don&#39;t just hope the analyst &#34;seems accurate&#34; — you check specific, repeatable numbers every time. Whenever you edit your agent&#39;s instructions or tools, re-run this test to make sure you didn&#39;t break anything. </p>
 </aside>
 
 
       </google-codelab-step>
     
       <google-codelab-step label="Step 7: Keep an Eye on It Once It&#39;s Live" duration="1">
-        <p>Once real users are talking to your agent, you can&#39;t watch every conversation yourself. You need dashboards — the same way a shop owner checks CCTV instead of standing at the door all day.</p>
+        <p>Once real business teams are asking your analyst questions every day, you can&#39;t sit behind their shoulder watching every chat. You need dashboards and traces — the same way a store owner checks CCTV instead of standing at the door all day.</p>
 <pre><code language="language-bash" class="language-bash">pip install &#34;google-adk[otel-gcp]&#34;
 </code></pre>
 <p>Watch these four things, in plain terms:</p>
@@ -274,16 +381,16 @@ root_agent = Agent(
 </td><td colspan="1" rowspan="1"><p>Real-life version</p>
 </td></tr>
 <tr><td colspan="1" rowspan="1"><p><strong>Tool call failures</strong></p>
-</td><td colspan="1" rowspan="1"><p>Like a cashier&#39;s card machine failing silently — customer walks away confused, and you never find out unless you check</p>
+</td><td colspan="1" rowspan="1"><p>Like a spreadsheet formula returning <code>#ERROR!</code> silently — a manager gets a broken answer and loses trust</p>
 </td></tr>
 <tr><td colspan="1" rowspan="1"><p><strong>Response time</strong></p>
-</td><td colspan="1" rowspan="1"><p>Like a waiter taking 20 minutes to bring water — technically &#34;working,&#34; but users leave</p>
+</td><td colspan="1" rowspan="1"><p>Like waiting 20 minutes for a quick sales figure during a meeting — technically &#34;working,&#34; but nobody will use it</p>
 </td></tr>
 <tr><td colspan="1" rowspan="1"><p><strong>Cost per conversation</strong></p>
-</td><td colspan="1" rowspan="1"><p>Like leaving the shop&#39;s lights on all night — nothing looks broken, but the bill quietly grows</p>
+</td><td colspan="1" rowspan="1"><p>Like leaving the office AC on all weekend — nothing looks broken, but the bill quietly grows</p>
 </td></tr>
 <tr><td colspan="1" rowspan="1"><p><strong>How often it gives up or escalates</strong></p>
-</td><td colspan="1" rowspan="1"><p>Like a support agent saying &#34;let me transfer you&#34; too often — a sign something upstream needs fixing</p>
+</td><td colspan="1" rowspan="1"><p>Like a junior analyst saying &#34;I don&#39;t know, ask finance&#34; too often — a sign that a tool or data source is missing</p>
 </td></tr>
 </table>
 
@@ -291,41 +398,42 @@ root_agent = Agent(
       </google-codelab-step>
     
       <google-codelab-step label="Step 8: Put It Online" duration="1">
-        <p>The fastest way to make it a real, working service instead of just something on your laptop:</p>
+        <p>The fastest way to turn your AI Business Analyst into a real web service instead of just running on your laptop:</p>
 <pre><code language="language-bash" class="language-bash"># Note: You need a Google Cloud Project with billing enabled,
 # and the Google Cloud CLI (gcloud) installed and authenticated
 # (run `gcloud auth login` first).
 
 adk deploy cloud_run
 </code></pre>
-<aside class="special"><p> For something that needs to handle many users at once with Google managing the scaling for you, use <strong>Vertex AI Agent Engine</strong> instead — think of Cloud Run as renting a small shop, and Agent Engine as renting space in a mall where the mall handles security, power, and crowd control for you. </p>
+<aside class="special"><p> For a company-wide analyst that needs to handle hundreds of employees at once with Google managing scaling and security for you, use <strong>Vertex AI Agent Engine</strong> instead — think of Cloud Run as renting a small office, and Agent Engine as renting a floor in a managed business tower where building staff handle security, power, and scaling for you. </p>
 </aside>
 
 
       </google-codelab-step>
     
       <google-codelab-step label="Step 9: Common Mistakes That Break Agents in Real Use" duration="1">
-        <p>This is the most valuable part for your audience — save it for last.</p>
-<aside class="warning"><p> Every mistake below has caused a real agent to fail once it left the demo stage. Treat this as a pre-launch checklist, not just a list of warnings. </p>
+        <p>This is the most valuable checklist to remember when moving from a workshop prototype to a real business tool.</p>
+<aside class="warning"><p> Every mistake below has caused a real AI agent to fail once it left the demo stage. Treat this as a pre-launch checklist, not just a list of warnings. </p>
 </aside>
 <ol type="1">
-<li><strong>No time limit on tool calls</strong> — like a phone call on hold with no time limit; one slow step freezes the whole conversation.</li>
-<li><strong>One agent doing too many jobs</strong> — like asking one employee to be the receptionist, accountant, and technician at once. Split into separate agents, like in Step 5.</li>
-<li><strong>Skipping tests (Step 6)</strong> — like changing a recipe at a restaurant without ever tasting it before serving customers.</li>
-<li><strong>Blaming the AI model for wrong answers</strong> — usually it&#39;s not a smarter brain that&#39;s needed, it&#39;s better tools to check facts with (Step 4).</li>
-<li><strong>No limit on how many times the agent can retry itself</strong> — like a printer stuck in a paper-jam retry loop, quietly wasting paper (or here, money) until someone notices.</li>
-<li><strong>Storing passwords/API keys directly in code</strong> — like writing your house alarm code on a sticky note on the front door.</li>
-<li><strong>No human check for risky actions</strong> — if your agent can send money, delete data, or send an email on someone&#39;s behalf, always add a &#34;please confirm&#34; step, the same way a bank calls to confirm a large transaction instead of just processing it.</li>
+<li><strong>Letting the LLM do math instead of using tools</strong> — LLMs predict text; Python computes exact numbers. Always use custom tools (like <code>calculate_profit_margin</code>) for financial KPIs.</li>
+<li><strong>One agent doing too many jobs</strong> — asking one agent to query data, search the web, and write executive reports makes instructions messy. Split into focused sub-agents, like in Step 5.</li>
+<li><strong>Skipping tests (Step 6)</strong> — like changing a financial spreadsheet formula and sending it to leadership without checking the totals.</li>
+<li><strong>No time limit on tool calls</strong> — like a database query that hangs forever; one slow tool freezes the entire conversation.</li>
+<li><strong>No limit on retries</strong> — if a tool fails repeatedly, an agent without retry limits will loop and quietly burn API quota.</li>
+<li><strong>Hardcoding API keys or company secrets in code</strong> — always keep keys in <code>.env</code> or a secret manager, never committed to GitHub.</li>
+<li><strong>No human check for risky actions</strong> — if your Business Analyst can email stakeholders, update CRM records, or approve budgets, always add a &#34;please confirm&#34; step before acting.</li>
 </ol>
 
 
       </google-codelab-step>
     
       <google-codelab-step label="Wrap-Up: What to Try Next" duration="1">
-        <ul>
-<li>Give your <code>researcher</code> agent a second tool and see how the <code>coordinator</code> decides which one to use.</li>
-<li>Write two more test cases in <code>evalset.json</code> for a question your agent currently struggles with.</li>
-<li>Try Step 7&#39;s monitoring setup and look at what a full conversation trace looks like.</li>
+        <p>Try these workshop challenges to level up your AI Business Analyst:</p>
+<ul>
+<li><strong>Add a 4th custom tool</strong> to <code>data_analyst</code> — for example, <code>get_annual_summary()</code> that sums revenue and expenses across all four quarters (<code>Q1</code>–<code>Q4</code>) and returns the full-year profit margin.</li>
+<li><strong>Add 2 more test cases</strong> in <code>evalset.json</code> — one that checks Q2-to-Q3 revenue growth, and one that tests an invalid quarter like <code>"Q5"</code>.</li>
+<li><strong>Add a CSV reader tool</strong> — replace the sample <code>SALES_DATA</code> dictionary with a real <code>.csv</code> file using Python&#39;s built-in <code>csv</code> module.</li>
 </ul>
 
 
@@ -334,10 +442,12 @@ adk deploy cloud_run
       <google-codelab-step label="Resources" duration="1">
         <ul>
 <li>ADK documentation: https://google.github.io/adk-docs/</li>
-<li>Google AI Studio (get your API key): https://aistudio.google.com/apikey</li>
+<li>Google AI Studio (get your free Gemini API key): https://aistudio.google.com/apikey</li>
 <li>Vertex AI Agent Engine: https://docs.cloud.google.com/agent-builder/agent-development-kit/overview</li>
 </ul>
 <p><a href="https://github.com/google/adk-python" target="_blank"><paper-button class="colored" raised><iron-icon icon="file-download"></iron-icon>Download the ADK source on GitHub</paper-button></a></p>
+
+
       </google-codelab-step>
     
   </google-codelab>
